@@ -11,6 +11,7 @@ Reusable workflows called by my other repos (`uses: MiloshMilinkov/.github/.gith
 ## Rules
 
 - Every caller uses `@main`, so a breaking change breaks every repo at once. Add new inputs with defaults; never rename or remove one without updating the callers.
+- Job names are required status checks in some repos' rulesets (`ci / Check`, `ci / Build and test`, `ci / Secret scan (gitleaks)`). Never rename a job without updating those rulesets.
 - Pin third-party actions to a full commit SHA with the version in a comment. Pin the gitleaks image to a version.
 - Keep `permissions: contents: read`. Secrets reach a workflow only through declared `secrets:`.
 - After a change, re-run CI in one caller (`gh workflow run` or push) before calling it done.

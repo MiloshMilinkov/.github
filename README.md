@@ -11,7 +11,7 @@ Reusable CI and deploy workflows for my repos. Each project calls them with a fe
 | `dotnet-ci.yml` | `dotnet restore`, `build`, `test` on Windows by default (WPF needs it). Uses the repo's `global.json` unless `dotnet-version` is set. Plus gitleaks. |
 | `deploy-worker.yml` | `npm run deploy` to Cloudflare Workers. Callers run it only after CI passes. |
 
-Actions are pinned to commit SHAs. gitleaks runs from its official container image at a fixed version.
+Job names are fixed (`ci / Check`, `ci / Build and test`, `ci / Secret scan (gitleaks)` in a caller whose job id is `ci`), so rulesets can require them. Actions are pinned to commit SHAs. gitleaks runs from its official container image at a fixed version.
 
 ## Use it
 
