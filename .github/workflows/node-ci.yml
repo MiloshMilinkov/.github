@@ -35,7 +35,10 @@ jobs:
         with:
           node-version: ${{ inputs.node-version }}
       - name: Install
-        run: if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+        run: |
+          if [ -f package-lock.json ]; then npm ci
+          elif [ -f pnpm-lock.yaml ]; then corepack enable && pnpm install --frozen-lockfile
+          else npm install --no-audit --no-fund; fi
       - name: Run scripts
         env:
           SCRIPTS: ${{ inputs.scripts }}

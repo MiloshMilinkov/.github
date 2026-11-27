@@ -7,7 +7,7 @@ Reusable CI and deploy workflows for my repos. Each project calls them with a fe
 
 | Workflow | What it does |
 |---|---|
-| `node-ci.yml` | `npm ci` (or `npm install` without a lockfile), then each listed script that exists, in order: `typecheck lint test build` by default. Plus a gitleaks scan of the full history. |
+| `node-ci.yml` | `npm ci`, `pnpm install --frozen-lockfile` with a pnpm lockfile, or `npm install` with none, then each listed script that exists, in order: `typecheck lint test build` by default. Plus a gitleaks scan of the full history. |
 | `dotnet-ci.yml` | `dotnet restore`, `build`, `test` on Windows by default (WPF needs it). Uses the repo's `global.json` unless `dotnet-version` is set. Plus gitleaks. |
 | `deploy-worker.yml` | `npm run deploy` to Cloudflare Workers. Callers run it only after CI passes. |
 
